@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - HomeEase</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Authentication Check -->
+    <script>
+    // Check authentication before loading dashboard
+    if (!localStorage.getItem('homeease_auth_token')) {
+        window.location.href = 'login.html';
+    }
+    </script>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-home"></i>
+                <span>HomeEase</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#services" class="nav-link">Services</a></li>
+                <li><a href="index.html#plans" class="nav-link">Plans</a></li>
+                <li><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
+                <li><a href="#" class="nav-link" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Welcome back, <span id="userName">John Doe</span>!</h1>
+                <p>Manage your services and bookings</p>
+            </div>
+
+            <!-- Dashboard Stats -->
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalBookings">12</h3>
+                        <p>Total Bookings</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="pendingServices">3</h3>
+                        <p>Pending Services</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="completedServices">9</h3>
+                        <p>Completed Services</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="currentPlan">Standard</h3>
+                        <p>Current Plan</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Tabs -->
+            <div class="dashboard-tabs">
+                <button class="tab-button active" onclick="showTab('bookings')">My Bookings</button>
+                <button class="tab-button" onclick="showTab('subscription')">Subscription</button>
+                <button class="tab-button" onclick="showTab('history')">Service History</button>
+                <button class="tab-button" onclick="showTab('profile')">Profile</button>
+            </div>
+
+            <!-- Bookings Tab -->
+            <div id="bookings" class="tab-content active">
+                <div class="section-header">
+                    <h2>My Bookings</h2>
+                    <button class="btn btn-primary" onclick="openBookingModal()">Book New Service</button>
+                </div>
+                <div class="bookings-list">
+                    <div class="booking-card pending">
+                        <div class="booking-header">
+                            <h3>AC Maintenance</h3>
+                            <span class="status pending">Pending</span>
+                        </div>
+                        <div class="booking-details">
+                            <p><i class="fas fa-calendar"></i> March 15, 2024</p>
+                            <p><i class="fas fa-clock"></i> 10:00 AM - 12:00 PM</p>
+                            <p><i class="fas fa-user"></i> Technician: Assigned Soon</p>
+                        </div>
+                        <div class="booking-actions">
+                            <button class="btn btn-outline btn-sm interactive-btn" onclick="rescheduleBooking(1)" data-tooltip="Change date and time">
+                                <i class="fas fa-calendar-alt"></i> Reschedule
+                            </button>
+                            <button class="btn btn-danger btn-sm interactive-btn" onclick="cancelBooking(1)" data-tooltip="Cancel this booking">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                        </div>
+                    </div>
+                    <div class="booking-card confirmed">
+                        <div class="booking-header">
+                            <h3>Garden Setup</h3>
+                            <span class="status confirmed">Confirmed</span>
+                        </div>
+                        <div class="booking-details">
+                            <p><i class="fas fa-calendar"></i> March 18, 2024</p>
+                            <p><i class="fas fa-clock"></i> 2:00 PM - 5:00 PM</p>
+                            <p><i class="fas fa-user"></i> Technician: Ram Sharma</p>
+                        </div>
+                        <div class="booking-actions">
+                            <button class="btn btn-outline btn-sm" onclick="viewBookingDetails(2)">View Details</button>
+                        </div>
+                    </div>
+                    <div class="booking-card completed">
+                        <div class="booking-header">
+                            <h3>Washing Machine Repair</h3>
+                            <span class="status completed">Completed</span>
+                        </div>
+                        <div class="booking-details">
+                            <p><i class="fas fa-calendar"></i> March 10, 2024</p>
+                            <p><i class="fas fa-clock"></i> 11:00 AM - 1:00 PM</p>
+                            <p><i class="fas fa-user"></i> Technician: Shyam Thapa</p>
+                        </div>
+                        <div class="booking-actions">
+                            <div class="interactive-rating">
+                                <div class="rating-stars" id="interactiveRating">
+                                    <span class="star interactive-star" data-rating="1">★</span>
+                                    <span class="star interactive-star" data-rating="2">★</span>
+                                    <span class="star interactive-star" data-rating="3">★</span>
+                                    <span class="star interactive-star" data-rating="4">★</span>
+                                    <span class="star interactive-star" data-rating="5">★</span>
+                                </div>
+                                <div class="rating-feedback">
+                                    <span class="rating-text">Click to rate</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subscription Tab -->
+            <div id="subscription" class="tab-content">
+                <div class="subscription-info">
+                    <div class="current-plan">
+                        <h2>Current Subscription</h2>
+                        <div class="plan-details">
+                            <div class="plan-name">Standard Plan</div>
+                            <div class="plan-price">₹1,799/month</div>
+                            <div class="plan-status">Active until April 15, 2024</div>
+                        </div>
+                        <div class="plan-features">
+                            <h4>Your Benefits:</h4>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Bi-weekly visits</li>
+                                <li><i class="fas fa-check"></i> Priority service</li>
+                                <li><i class="fas fa-check"></i> Phone support</li>
+                                <li><i class="fas fa-check"></i> Emergency repairs</li>
+                            </ul>
+                        </div>
+                        <div class="plan-actions">
+                            <button class="btn btn-primary interactive-btn" onclick="upgradePlan()" data-tooltip="Upgrade to a better plan">
+                                <i class="fas fa-arrow-up"></i> Upgrade Plan
+                            </button>
+                            <button class="btn btn-outline interactive-btn" onclick="renewPlan()" data-tooltip="Extend your current plan">
+                                <i class="fas fa-refresh"></i> Renew Plan
+                            </button>
+                            <button class="btn btn-danger interactive-btn" onclick="cancelSubscription()" data-tooltip="Cancel your subscription">
+                                <i class="fas fa-ban"></i> Cancel Subscription
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Tab -->
+            <div id="history" class="tab-content">
+                <h2>Service History</h2>
+                <div class="history-list">
+                    <div class="history-item">
+                        <div class="history-date">March 10, 2024</div>
+                        <div class="history-service">Washing Machine Repair</div>
+                        <div class="history-technician">Shyam Thapa</div>
+                        <div class="history-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="history-cost">₹800</div>
+                    </div>
+                    <div class="history-item">
+                        <div class="history-date">February 28, 2024</div>
+                        <div class="history-service">AC Cleaning</div>
+                        <div class="history-technician">Ram Sharma</div>
+                        <div class="history-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <div class="history-cost">₹600</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Tab -->
+            <div id="profile" class="tab-content">
+                <h2>Profile Settings</h2>
+                <form class="profile-form" onsubmit="updateProfile(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" value="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" value="john.doe@email.com" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="tel" value="+977-9800000000" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Date of Birth</label>
+                            <input type="date" value="1990-01-01">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <textarea rows="3" required>Kathmandu, Nepal</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Emergency Contact</label>
+                        <input type="tel" value="+977-9800000001">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Update Profile</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal (same as in index.html) -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeBookingModal()">&times;</span>
+            <h2>Book a Service</h2>
+            <form id="bookingForm" onsubmit="submitBooking(event)">
+                <div class="form-group">
+                    <label>Service Type</label>
+                    <select id="serviceType" required>
+                        <option value="">Select Service</option>
+                        <option value="maintenance">Home Maintenance</option>
+                        <option value="gardening">Urban Gardening</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Specific Service</label>
+                    <select id="specificService" required>
+                        <option value="">Select Specific Service</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Preferred Date</label>
+                    <input type="date" id="preferredDate" required>
+                </div>
+                <div class="form-group">
+                    <label>Preferred Time</label>
+                    <select id="preferredTime" required>
+                        <option value="">Select Time</option>
+                        <option value="morning">Morning (9 AM - 12 PM)</option>
+                        <option value="afternoon">Afternoon (12 PM - 4 PM)</option>
+                        <option value="evening">Evening (4 PM - 7 PM)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Additional Notes</label>
+                    <textarea id="additionalNotes" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Book Service</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation Test - HomeEase</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container" style="padding: 100px 20px; text-align: center;">
+        <h1>HomeEase Navigation Test</h1>
+        <p>Test all the navigation links to ensure they work properly:</p>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 40px 0;">
+            <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <h3>Main Pages</h3>
+                <a href="index.html" class="btn btn-primary" style="display: block; margin: 10px 0;">Home Page</a>
+                <a href="dashboard.html" class="btn btn-secondary" style="display: block; margin: 10px 0;">Dashboard</a>
+            </div>
+            
+            <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <h3>Home Sections</h3>
+                <a href="index.html#home" class="btn btn-outline" style="display: block; margin: 10px 0;">Hero Section</a>
+                <a href="index.html#services" class="btn btn-outline" style="display: block; margin: 10px 0;">Services</a>
+                <a href="index.html#plans" class="btn btn-outline" style="display: block; margin: 10px 0;">Plans</a>
+                <a href="index.html#about" class="btn btn-outline" style="display: block; margin: 10px 0;">About</a>
+                <a href="index.html#contact" class="btn btn-outline" style="display: block; margin: 10px 0;">Contact</a>
+            </div>
+            
+            <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <h3>Interactive Features</h3>
+                <button onclick="openBookingModal()" class="btn btn-primary" style="display: block; margin: 10px 0; width: 100%;">Test Booking Modal</button>
+                <button onclick="selectService('maintenance')" class="btn btn-secondary" style="display: block; margin: 10px 0; width: 100%;">Test Service Selection</button>
+                <button onclick="selectPlan('standard')" class="btn btn-outline" style="display: block; margin: 10px 0; width: 100%;">Test Plan Selection</button>
+            </div>
+        </div>
+        
+        <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin: 20px 0;">
+            <h3>Navigation Status</h3>
+            <p id="currentPage">Current Page: <span style="color: #4caf50; font-weight: bold;"></span></p>
+            <p id="currentHash">Current Hash: <span style="color: #4caf50; font-weight: bold;"></span></p>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeBookingModal()">&times;</span>
+            <h2>Test Booking Modal</h2>
+            <p>This modal should work on all pages!</p>
+            <button class="btn btn-primary" onclick="closeBookingModal()">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Update page info
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelector('#currentPage span').textContent = window.location.pathname;
+            document.querySelector('#currentHash span').textContent = window.location.hash || 'None';
+            
+            // Update hash when it changes
+            window.addEventListener('hashchange', () => {
+                document.querySelector('#currentHash span').textContent = window.location.hash || 'None';
+            });
+        });
+    </script>
+</body>
+</html>

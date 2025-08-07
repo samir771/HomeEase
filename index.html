@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeEase - On-Demand Maintenance & Urban Gardening Services</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-home"></i>
+                <span>HomeEase</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#plans" class="nav-link">Plans</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="dashboard.html" class="nav-link btn-primary">Dashboard</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="floating-elements">
+                <div class="floating-icon" style="--delay: 0s; --duration: 6s;">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <div class="floating-icon" style="--delay: 1s; --duration: 8s;">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <div class="floating-icon" style="--delay: 2s; --duration: 7s;">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="floating-icon" style="--delay: 3s; --duration: 9s;">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div class="floating-icon" style="--delay: 4s; --duration: 6.5s;">
+                    <i class="fas fa-wrench"></i>
+                </div>
+                <div class="floating-icon" style="--delay: 5s; --duration: 8.5s;">
+                    <i class="fas fa-flower"></i>
+                </div>
+            </div>
+            <div class="animated-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+            </div>
+        </div>
+        
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-text">🏠 Trusted by 500+ Families</span>
+                </div>
+                <h1 class="hero-title">
+                    <span class="title-line">Your Home,</span>
+                    <span class="title-line highlight-text">Our Care</span>
+                </h1>
+                <p class="hero-description">Professional maintenance and urban gardening services at your doorstep. Subscribe for regular care or book one-time services.</p>
+                <div class="hero-features">
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>24/7 Emergency Support</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Skilled Professionals</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Affordable Pricing</span>
+                    </div>
+                </div>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-animated" onclick="openBookingModal()">
+                        <span>Book Service Now</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="btn btn-secondary btn-animated" onclick="scrollToSection('services')">
+                        <span>Learn More</span>
+                        <i class="fas fa-play"></i>
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="500">0</div>
+                        <div class="stat-label">Happy Customers</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="50">0</div>
+                        <div class="stat-label">Expert Technicians</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="1000">0</div>
+                        <div class="stat-label">Services Completed</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="image-container">
+                    <div class="main-image">
+    <img src="/placeholder.svg?height=500&width=600&text=HomeEase+Services" alt="HomeEase Home Maintenance and Gardening Services">
+    <div class="image-overlay">
+        <div class="service-popup popup-1">
+            <i class="fas fa-tools"></i>
+            <span>AC Repair</span>
+        </div>
+        <div class="service-popup popup-2">
+            <i class="fas fa-seedling"></i>
+            <span>Garden Care</span>
+        </div>
+        <div class="service-popup popup-3">
+            <i class="fas fa-wrench"></i>
+            <span>Quick Fix</span>
+        </div>
+    </div>
+</div>
+                    <div class="floating-cards">
+                        <div class="service-card-mini card-1">
+                            <i class="fas fa-star"></i>
+                            <div>
+                                <div class="rating">4.9/5</div>
+                                <div class="label">Rating</div>
+                            </div>
+                        </div>
+                        <div class="service-card-mini card-2">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <div class="rating">30min</div>
+                                <div class="label">Response</div>
+                            </div>
+                        </div>
+                        <div class="service-card-mini card-3">
+                            <i class="fas fa-shield-alt"></i>
+                            <div>
+                                <div class="rating">100%</div>
+                                <div class="label">Insured</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Home Maintenance</h3>
+                    <p>AC, refrigerator, washing machine maintenance with scheduled checkups and emergency repairs.</p>
+                    <ul>
+                        <li>Monthly/Yearly checkups</li>
+                        <li>Emergency repairs</li>
+                        <li>Appliance servicing</li>
+                        <li>Preventive maintenance</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="selectService('maintenance')">Select Service</button>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>Urban Gardening</h3>
+                    <p>Complete urban gardening support for kitchen and terrace gardens with expert guidance.</p>
+                    <ul>
+                        <li>Soil preparation</li>
+                        <li>Composting setup</li>
+                        <li>Seasonal planning</li>
+                        <li>Plant care guidance</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="selectService('gardening')">Select Service</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subscription Plans -->
+    <section id="plans" class="plans">
+        <div class="container">
+            <h2 class="section-title">Subscription Plans</h2>
+            <div class="plans-grid">
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <h3>Basic</h3>
+                        <div class="plan-price">
+                            <span class="currency">₹</span>
+                            <span class="amount">999</span>
+                            <span class="period">/month</span>
+                        </div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> 1 check-up per month</li>
+                        <li><i class="fas fa-check"></i> Basic maintenance</li>
+                        <li><i class="fas fa-check"></i> Email support</li>
+                        <li><i class="fas fa-check"></i> Service history</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="selectPlan('basic')">Choose Plan</button>
+                </div>
+                <div class="plan-card featured">
+                    <div class="plan-badge">Most Popular</div>
+                    <div class="plan-header">
+                        <h3>Standard</h3>
+                        <div class="plan-price">
+                            <span class="currency">₹</span>
+                            <span class="amount">1799</span>
+                            <span class="period">/month</span>
+                        </div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Bi-weekly visits</li>
+                        <li><i class="fas fa-check"></i> Priority service</li>
+                        <li><i class="fas fa-check"></i> Phone support</li>
+                        <li><i class="fas fa-check"></i> Emergency repairs</li>
+                        <li><i class="fas fa-check"></i> Gardening consultation</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="selectPlan('standard')">Choose Plan</button>
+                </div>
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <h3>Premium</h3>
+                        <div class="plan-price">
+                            <span class="currency">₹</span>
+                            <span class="amount">2999</span>
+                            <span class="period">/month</span>
+                        </div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Weekly visits</li>
+                        <li><i class="fas fa-check"></i> Dedicated technician</li>
+                        <li><i class="fas fa-check"></i> 24/7 support</li>
+                        <li><i class="fas fa-check"></i> All services included</li>
+                        <li><i class="fas fa-check"></i> Premium gardening setup</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="selectPlan('premium')">Choose Plan</button>
+                </div>
+            </div>
+            <div class="one-time-booking">
+                <h3>Need a one-time service?</h3>
+                <p>Book individual services without subscription</p>
+                <button class="btn btn-secondary" onclick="openBookingModal()">Book One-Time Service</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About HomeEase</h2>
+                    <p>HomeEase is an innovative e-commerce platform that bridges the gap between urban households and skilled maintenance professionals. We understand the challenges of modern living and provide reliable, affordable solutions for home maintenance and urban gardening.</p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <h3>500+</h3>
+                            <p>Happy Customers</p>
+                        </div>
+                        <div class="stat">
+                            <h3>50+</h3>
+                            <p>Skilled Professionals</p>
+                        </div>
+                        <div class="stat">
+                            <h3>24/7</h3>
+                            <p>Support Available</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="/placeholder.svg?height=400&width=500" alt="Our Team">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+977-9800000000</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@homeease.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Address</h4>
+                            <p>Kathmandu, Nepal</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form" onsubmit="submitContactForm(event)">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <input type="tel" placeholder="Your Phone">
+                    <textarea placeholder="Your Message" rows="5" required></textarea>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Navigation Helper -->
+    <div style="background: #2c5530; color: white; padding: 20px 0; text-align: center;">
+        <div class="container">
+            <h4 style="margin-bottom: 15px;">Quick Navigation</h4>
+            <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                <a href="#home" style="color: white; text-decoration: none; padding: 5px 10px; border: 1px solid #4caf50; border-radius: 5px;">Home</a>
+                <a href="#services" style="color: white; text-decoration: none; padding: 5px 10px; border: 1px solid #4caf50; border-radius: 5px;">Services</a>
+                <a href="#plans" style="color: white; text-decoration: none; padding: 5px 10px; border: 1px solid #4caf50; border-radius: 5px;">Plans</a>
+                <a href="#about" style="color: white; text-decoration: none; padding: 5px 10px; border: 1px solid #4caf50; border-radius: 5px;">About</a>
+                <a href="#contact" style="color: white; text-decoration: none; padding: 5px 10px; border: 1px solid #4caf50; border-radius: 5px;">Contact</a>
+                <a href="dashboard.html" style="color: white; text-decoration: none; padding: 5px 10px; background: #4caf50; border-radius: 5px;">Dashboard</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-home"></i>
+                        <span>HomeEase</span>
+                    </div>
+                    <p>Your trusted partner for home maintenance and urban gardening services.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#services">Home Maintenance</a></li>
+                        <li><a href="#services">Urban Gardening</a></li>
+                        <li><a href="#contact">Emergency Repairs</a></li>
+                        <li><a href="#plans">Subscription Plans</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#about">Our Team</a></li>
+                        <li><a href="#contact">Careers</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 HomeEase. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeBookingModal()">&times;</span>
+            <h2>Book a Service</h2>
+            <form id="bookingForm" onsubmit="submitBooking(event)">
+                <div class="form-group">
+                    <label>Service Type</label>
+                    <select id="serviceType" required>
+                        <option value="">Select Service</option>
+                        <option value="maintenance">Home Maintenance</option>
+                        <option value="gardening">Urban Gardening</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Specific Service</label>
+                    <select id="specificService" required>
+                        <option value="">Select Specific Service</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Preferred Date</label>
+                    <input type="date" id="preferredDate" required>
+                </div>
+                <div class="form-group">
+                    <label>Preferred Time</label>
+                    <select id="preferredTime" required>
+                        <option value="">Select Time</option>
+                        <option value="morning">Morning (9 AM - 12 PM)</option>
+                        <option value="afternoon">Afternoon (12 PM - 4 PM)</option>
+                        <option value="evening">Evening (4 PM - 7 PM)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" id="customerName" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="customerPhone" required>
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <textarea id="customerAddress" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Additional Notes</label>
+                    <textarea id="additionalNotes" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Book Service</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script type="module">
+  import { app, analytics } from './firebase-config.js';
+
+  // Optional: Log to confirm it's working
+  console.log("Firebase initialized:", app);
+</script>
+</body>
+</html>
